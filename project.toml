@@ -1,0 +1,32 @@
+# What setup-amber-odin is and needs from apt: nothing is built, and test is what only its own
+# checks need. house-rules docs/PROJECT_TOML.md has the layout.
+[project]
+schema = "amber-project-1"
+name = "setup-amber-odin"
+license = "BSD-3-Clause"
+kind = "other"
+summary = "GitHub Action: Odin on Ubuntu runners from the signed Amber Linux apt archive"
+tags = [
+  "ai-assisted",
+  "amber",
+  "amberlinux",
+  "github-actions",
+  "odin",
+  "setup",
+]
+steps = [
+  "init-modules",
+  "check",
+  "lint",
+  "check-no-agent-files",
+]
+
+[build]
+packages = []
+
+[test]
+packages = [
+  "python3-yaml",
+  "shellcheck",
+  "shfmt",
+]
